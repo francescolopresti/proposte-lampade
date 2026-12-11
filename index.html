@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scambio proposte natalizie – Mari, Marti e Fra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#081a35; --night2:#12305c; --night3:#1d4d86;
+    --red:#c8102e; --pine:#0f5a3a; --pine2:#1b7d52;
+    --gold:#f7d680; --snow:#ffffff; --ink:#eaf2ff;
+    --serif:'Mountains of Christmas','Georgia',serif;
+    --sans:'Nunito','Segoe UI',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:var(--sans);color:var(--ink);
+    background:linear-gradient(180deg,var(--night) 0%,var(--night2) 55%,var(--night3) 100%) fixed;
+    overflow-x:hidden;
+  }
+  #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+  .view{display:none;min-height:100vh;position:relative}
+  .view.active{display:block}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+  /* ---------- HOME ---------- */
+  #home{overflow:hidden;text-align:center}
+  .stars{position:absolute;inset:0;pointer-events:none}
+  .stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.4;animation:tw 3s infinite ease-in-out}
+  @keyframes tw{50%{opacity:1;transform:scale(1.6)}}
+  .moon{position:absolute;top:7%;right:9%;width:90px;height:90px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%,#fffbe8,#f6e7b0 60%,#e3cf8a);
+    box-shadow:0 0 60px 18px rgba(255,244,190,.35)}
+  .hero{position:relative;z-index:5;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6vh 6vw 26vh}
+  .sub{font-weight:800;font-size:clamp(1rem,2.2vw,1.35rem);color:var(--gold);letter-spacing:.04em;margin-bottom:1.2rem;opacity:0;animation:fadeIn 1.2s .2s forwards}
+  h1.title{font-family:var(--serif);font-weight:700;line-height:1.02;font-size:clamp(2.6rem,8.4vw,6.4rem);max-width:15ch;text-shadow:0 4px 30px rgba(0,0,0,.45)}
+  h1.title .w{display:inline-block;margin:0 .14em}
+  h1.title .l{display:inline-block;opacity:0;transform:translateY(-70px) rotate(-12deg);
+    animation:drop .9s cubic-bezier(.2,1.3,.4,1) forwards, glow 4s 2.6s infinite ease-in-out;
+    background:linear-gradient(180deg,#fff 20%,#cfe4ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  h1.title .names .l{background:linear-gradient(180deg,#fff3c4 10%,var(--gold) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  @keyframes drop{to{opacity:1;transform:none}}
+  @keyframes glow{50%{filter:drop-shadow(0 0 14px rgba(255,235,160,.75))}}
+  @keyframes fadeIn{to{opacity:1}}
+  .enter{margin-top:2.4rem;opacity:0;animation:fadeIn 1s 3.2s forwards}
+  .btn{font-family:var(--sans);font-weight:800;font-size:1.15rem;cursor:pointer;border:0;color:#fff;
+    background:linear-gradient(180deg,#e5223f,var(--red));padding:.95rem 2.2rem;border-radius:999px;
+    box-shadow:0 6px 0 #8c0a20,0 12px 28px rgba(0,0,0,.4);transition:transform .15s,box-shadow .15s}
+  .btn:hover{transform:translateY(2px);box-shadow:0 4px 0 #8c0a20,0 8px 20px rgba(0,0,0,.4)}
+  .btn:active{transform:translateY(6px);box-shadow:0 0 0 #8c0a20}
+
+  /* scena in basso */
+  .scene{position:absolute;left:0;right:0;bottom:0;height:34vh;z-index:3;pointer-events:none}
+  .hill{position:absolute;left:-10%;right:-10%;border-radius:50% 50% 0 0/100% 100% 0 0;background:linear-gradient(#fff,#dbe8f7)}
+  .hill.a{bottom:-14vh;height:30vh;background:linear-gradient(#f4f9ff,#c8dcf2)}
+  .hill.b{bottom:-18vh;height:30vh;left:-30%;right:20%;background:linear-gradient(#fff,#d7e6f7)}
+  .hill.c{bottom:-20vh;height:30vh;left:25%;right:-35%;background:linear-gradient(#fff,#d0e1f5)}
+  .scene svg.tree{position:absolute;bottom:3vh;height:auto;filter:drop-shadow(0 8px 10px rgba(0,0,0,.3))}
+  .twinkle circle{animation:bulb 1.6s infinite ease-in-out}
+  .twinkle circle:nth-child(2n){animation-delay:.5s}
+  .twinkle circle:nth-child(3n){animation-delay:1s}
+  @keyframes bulb{50%{opacity:.25}}
+
+  .santa-fixed{position:absolute;z-index:4;font-size:clamp(2.6rem,6vw,4.6rem);filter:drop-shadow(0 6px 8px rgba(0,0,0,.35));animation:bob 3.5s infinite ease-in-out}
+  .santa-fixed.s1{left:3%;bottom:7vh}
+  .santa-fixed.s2{right:4%;bottom:9vh;transform:scaleX(-1);animation-name:bob2;animation-delay:.8s}
+  .santa-fixed.s3{left:44%;bottom:3vh;font-size:clamp(2rem,4vw,3.2rem);animation-delay:1.4s}
+  @keyframes bob{50%{transform:translateY(-10px) rotate(-4deg)}}
+  @keyframes bob2{50%{transform:scaleX(-1) translateY(-10px) rotate(-4deg)}}
+  .sleigh{position:absolute;top:14%;left:-20%;font-size:clamp(2.4rem,5vw,4rem);z-index:4;white-space:nowrap;
+    animation:fly 22s linear infinite;filter:drop-shadow(0 0 14px rgba(255,230,150,.6))}
+  @keyframes fly{0%{left:-20%;transform:translateY(0) rotate(4deg)}50%{transform:translateY(-30px) rotate(-3deg)}100%{left:112%;transform:translateY(10px) rotate(4deg)}}
+
+  /* ---------- ALBUM ---------- */
+  .page{position:relative;z-index:5;max-width:1180px;margin:0 auto;padding:5vh 5vw 10vh}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:2.4rem;flex-wrap:wrap}
+  .link{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.3);color:#fff;font:700 1rem var(--sans);
+    padding:.6rem 1.2rem;border-radius:999px;cursor:pointer;transition:background .2s}
+  .link:hover{background:rgba(255,255,255,.22)}
+  h2.pt{font-family:var(--serif);font-size:clamp(2.2rem,6vw,4rem);color:var(--gold);text-shadow:0 3px 18px rgba(0,0,0,.4)}
+  .lead{margin:.4rem 0 2.2rem;color:#c9dcf5;max-width:55ch;line-height:1.55}
+
+  .albums{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2rem 1.8rem}
+  .album{all:unset;cursor:pointer;display:block;position:relative;border-radius:10px;
+    background:#fffdf7;padding:12px 12px 16px;color:#2b2b2b;box-shadow:0 14px 30px rgba(0,0,0,.45);
+    transition:transform .3s cubic-bezier(.2,1.2,.4,1)}
+  .album:nth-child(odd){transform:rotate(-1.6deg)}
+  .album:nth-child(even){transform:rotate(1.4deg)}
+  .album:hover,.album:focus-visible{transform:rotate(0) translateY(-8px) scale(1.03)}
+  .album .cov{aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:#ddd;position:relative}
+  .album .cov img{width:100%;height:100%;object-fit:cover;display:block}
+  .album .ribbon{position:absolute;top:-6px;right:18px;width:26px;height:48px;background:var(--red);
+    clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);box-shadow:0 4px 8px rgba(0,0,0,.3)}
+  .album h3{font-family:var(--serif);font-size:1.7rem;margin-top:.7rem;color:#1c3d2c;text-align:center}
+  .album p{text-align:center;font-weight:700;color:#7a6a55;font-size:.95rem}
+
+  /* ---------- GALLERIA ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.6rem}
+  .shot{all:unset;cursor:zoom-in;position:relative;display:block;border-radius:10px;overflow:hidden;background:#0d2447;
+    box-shadow:0 12px 26px rgba(0,0,0,.45);border:4px solid #fffdf7;aspect-ratio:3/4}
+  .shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+  .shot:hover img{transform:scale(1.05)}
+  .num{position:absolute;right:.5rem;bottom:-.25rem;font-family:var(--serif);font-weight:700;font-size:clamp(4rem,9vw,6rem);line-height:1;
+    color:#fff;text-shadow:0 0 6px rgba(0,0,0,.9),0 4px 18px rgba(0,0,0,.8);pointer-events:none}
+  .missing{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:1rem;
+    font-size:.9rem;color:#9db8de;background:repeating-linear-gradient(45deg,#0d2447,#0d2447 12px,#102c57 12px,#102c57 24px)}
+
+  /* ---------- LIGHTBOX ---------- */
+  #lb{position:fixed;inset:0;z-index:100;background:rgba(3,10,24,.94);display:none;align-items:center;justify-content:center}
+  #lb.open{display:flex}
+  #lb .stage{position:relative;max-width:92vw;max-height:88vh;display:flex}
+  #lb img{max-width:92vw;max-height:88vh;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.7);display:block}
+  #lb .num{font-size:clamp(5rem,14vw,10rem);right:1rem;bottom:.2rem}
+  .nav{position:absolute;top:50%;transform:translateY(-50%);width:54px;height:54px;border-radius:50%;border:0;cursor:pointer;
+    background:rgba(255,255,255,.18);color:#fff;font-size:1.8rem;z-index:3}
+  .nav:hover{background:rgba(255,255,255,.35)}
+  .nav.p{left:1.2vw}.nav.n{right:1.2vw}
+  .close{position:absolute;top:1rem;right:1.2rem;z-index:3;background:rgba(255,255,255,.18);border:0;color:#fff;font-size:1.6rem;width:46px;height:46px;border-radius:50%;cursor:pointer}
+
+  footer{position:relative;z-index:5;text-align:center;padding:0 0 4vh;color:#8fb0dd;font-size:.95rem}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important}
+    h1.title .l,.sub,.enter{opacity:1;transform:none}
+    #snow{display:none}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<!-- ===== HOME ===== -->
+<section id="home" class="view active">
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="moon" aria-hidden="true"></div>
+  <div class="sleigh" aria-hidden="true">🦌🦌🛷🎅</div>
+
+  <div class="hero">
+    <p class="sub">❄ Buon Natale ❄</p>
+    <h1 class="title" id="title" aria-label="Scambio proposte natalizie tra Mari, Marti e Fra"></h1>
+    <div class="enter"><button class="btn" id="enterBtn">🎁 Visualizza le lampade</button></div>
+  </div>
+
+  <div class="scene" aria-hidden="true">
+    <div class="hill b"></div><div class="hill c"></div><div class="hill a"></div>
+
+    <svg class="tree" style="left:6%;width:min(15vw,150px)" viewBox="0 0 100 150"><use href="#tree"/></svg>
+    <svg class="tree" style="left:16%;width:min(10vw,100px);bottom:2vh" viewBox="0 0 100 150"><use href="#tree"/></svg>
+    <svg class="tree" style="left:30%;width:min(8vw,80px);bottom:1vh" viewBox="0 0 100 150"><use href="#tree"/></svg>
+    <svg class="tree" style="right:30%;width:min(9vw,90px);bottom:1vh" viewBox="0 0 100 150"><use href="#tree"/></svg>
+    <svg class="tree" style="right:17%;width:min(11vw,110px);bottom:2vh" viewBox="0 0 100 150"><use href="#tree"/></svg>
+    <svg class="tree" style="right:4%;width:min(16vw,160px)" viewBox="0 0 100 150"><use href="#tree"/></svg>
+  </div>
+  <div class="santa-fixed s1" aria-hidden="true">🎅</div>
+  <div class="santa-fixed s2" aria-hidden="true">🎅</div>
+  <div class="santa-fixed s3" aria-hidden="true">🎁</div>
+</section>
+
+<!-- ===== ALBUM ===== -->
+<section id="albums" class="view">
+  <div class="page">
+    <div class="topbar">
+      <button class="link" data-go="home">← Torna alla Home</button>
+    </div>
+    <h2 class="pt">Le proposte per ogni lampada</h2>
+    <p class="lead">Scegli una copertina per sfogliare tutte le proposte, dalla prima all’ultima.</p>
+    <div class="albums" id="albumGrid"></div>
+  </div>
+  <footer>🎄 Mari, Marti e Fra 🎄</footer>
+</section>
+
+<!-- ===== GALLERIA ===== -->
+<section id="gallery" class="view">
+  <div class="page">
+    <div class="topbar">
+      <button class="link" data-go="albums">← Tutte le lampade</button>
+      <button class="link" data-go="home">🏠 Torna alla home</button>
+    </div>
+    <h2 class="pt" id="gTitle"></h2>
+    <p class="lead" id="gCount"></p>
+    <div class="grid" id="gGrid"></div>
+  </div>
+  <footer>🎄 Mari, Marti e Fra 🎄</footer>
+</section>
+
+<!-- ===== LIGHTBOX ===== -->
+<div id="lb" role="dialog" aria-modal="true" aria-label="Immagine ingrandita">
+  <button class="close" id="lbClose" aria-label="Chiudi">✕</button>
+  <button class="nav p" id="lbPrev" aria-label="Precedente">‹</button>
+  <div class="stage"><img id="lbImg" alt=""><span class="num" id="lbNum"></span></div>
+  <button class="nav n" id="lbNext" aria-label="Successiva">›</button>
+</div>
+
+<!-- ===== SVG: albero ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f9a63"/><stop offset="1" stop-color="#0b4a30"/></linearGradient>
+    <symbol id="tree" viewBox="0 0 100 150">
+      <rect x="44" y="124" width="12" height="22" rx="2" fill="#6b4226"/>
+      <polygon points="50,52 90,112 10,112" fill="url(#g1)" transform="translate(0,22)"/>
+      <polygon points="50,30 82,86 18,86" fill="url(#g1)" transform="translate(0,12)"/>
+      <polygon points="50,8 74,56 26,56" fill="url(#g1)" transform="translate(0,6)"/>
+      <path d="M26 70 q8 8 16 0 q8 8 16 0 q8 8 16 0 l2 -4 l-52 0z" fill="#fff" opacity=".85" transform="translate(0,8)"/>
+      <polygon points="50,0 54,10 64,10 56,16 59,26 50,20 41,26 44,16 36,10 46,10" fill="#ffd34d" transform="translate(0,-2) scale(1)"/>
+      <g class="twinkle">
+        <circle cx="42" cy="50" r="3.2" fill="#ff4d5e"/><circle cx="58" cy="44" r="3.2" fill="#ffd34d"/>
+        <circle cx="36" cy="78" r="3.4" fill="#5ec8ff"/><circle cx="64" cy="76" r="3.4" fill="#ff4d5e"/>
+        <circle cx="50" cy="66" r="3.2" fill="#ffd34d"/><circle cx="28" cy="104" r="3.6" fill="#ffd34d"/>
+        <circle cx="50" cy="96" r="3.6" fill="#ff4d5e"/><circle cx="72" cy="104" r="3.6" fill="#5ec8ff"/>
+        <circle cx="40" cy="116" r="3.2" fill="#5ec8ff"/><circle cx="62" cy="118" r="3.2" fill="#ff4d5e"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<script>
+/* ======================== DATI ========================
+   Le cartelle e il numero di foto (1.jpg, 2.jpg, ...) */
+const ALBUMS = [
+  { name: "Lampada Ambres",           count: 3  },
+  { name: "Lampada Chiwawa",          count: 4  },
+  { name: "Lampada One Piece",        count: 6  },
+  { name: "Lampada Pikachu",          count: 11 },
+  { name: "Lampada Prada",            count: 2  },
+  { name: "Lampada Stranger Things",  count: 25 },
+];
+const imgPath = (a, n) => encodeURIComponent(a.name) + "/" + n + ".jpg";
+
+/* ======================== TITOLO ANIMATO ======================== */
+(function buildTitle(){
+  const t = document.getElementById('title');
+  const parts = [
+    ["Scambio","proposte","natalizie","tra"],
+    ["Mari,","Marti","e","Fra"]
+  ];
+  let i = 0;
+  parts[0].forEach(word => t.appendChild(makeWord(word,false)));
+  t.appendChild(document.createElement('br'));
+  const names = document.createElement('span'); names.className = 'names';
+  parts[1].forEach(word => names.appendChild(makeWord(word,true)));
+  t.appendChild(names);
+  function makeWord(word){
+    const w = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden','true');
+    [...word].forEach(ch => {
+      const l = document.createElement('span'); l.className = 'l'; l.textContent = ch;
+      l.style.animationDelay = (0.4 + i*0.055) + 's, ' + (2.6 + (i%9)*0.25) + 's';
+      i++; w.appendChild(l);
+    });
+    return w;
+  }
+})();
+
+/* stelle */
+(function(){
+  const s = document.getElementById('stars');
+  for(let k=0;k<70;k++){
+    const e = document.createElement('i');
+    e.style.left = Math.random()*100+'%'; e.style.top = Math.random()*65+'%';
+    e.style.animationDelay = (Math.random()*3)+'s';
+    e.style.transform = 'scale('+(0.6+Math.random()*1.2)+')';
+    s.appendChild(e);
+  }
+})();
+
+/* ======================== NEVE ======================== */
+(function snow(){
+  const c = document.getElementById('snow'), x = c.getContext('2d');
+  let W, H, flakes = [];
+  const dpr = Math.min(window.devicePixelRatio||1, 2);
+  function size(){
+    W = innerWidth; H = innerHeight;
+    c.width = W*dpr; c.height = H*dpr; x.setTransform(dpr,0,0,dpr,0,0);
+    const n = Math.round(W*H/9000);
+    while(flakes.length<n) flakes.push(make(true));
+    flakes.length = n;
+  }
+  function make(init){
+    const r = Math.random()*3.4+0.8;
+    return { x:Math.random()*W, y:init?Math.random()*H:-10, r, s:r*0.35+0.4, d:Math.random()*Math.PI*2, w:Math.random()*0.8+0.2 };
+  }
+  let t = 0;
+  function frame(){
+    t += 0.01; x.clearRect(0,0,W,H);
+    for(const f of flakes){
+      f.y += f.s; f.d += 0.012;
+      f.x += Math.sin(f.d)*f.w + 0.15;
+      if(f.y > H+10 || f.x > W+10){ Object.assign(f, make(false)); }
+      x.beginPath();
+      const g = x.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r);
+      g.addColorStop(0,'rgba(255,255,255,.95)'); g.addColorStop(1,'rgba(255,255,255,0)');
+      x.fillStyle = g; x.arc(f.x,f.y,f.r,0,Math.PI*2); x.fill();
+    }
+    requestAnimationFrame(frame);
+  }
+  addEventListener('resize', size); size(); frame();
+})();
+
+/* ======================== NAVIGAZIONE ======================== */
+const views = { home:'home', albums:'albums', gallery:'gallery' };
+function show(id){
+  Object.values(views).forEach(v => document.getElementById(v).classList.toggle('active', v===id));
+  scrollTo(0,0);
+}
+function route(){
+  const h = decodeURIComponent(location.hash.slice(1));
+  if(h.startsWith('album-')){
+    const i = parseInt(h.slice(6),10);
+    if(ALBUMS[i]){ openAlbum(i); return; }
+  }
+  show(h==='albums' ? 'albums' : 'home');
+}
+document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => {
+  const g = b.dataset.go; location.hash = g==='home' ? '' : g;
+  if(g==='home') route();
+}));
+document.getElementById('enterBtn').addEventListener('click', () => { location.hash = 'albums'; });
+addEventListener('hashchange', route);
+
+/* ======================== ALBUM ======================== */
+const grid = document.getElementById('albumGrid');
+ALBUMS.forEach((a,i) => {
+  const b = document.createElement('button'); b.className = 'album';
+  b.innerHTML = '<span class="ribbon"></span><div class="cov"><img alt="Copertina di '+a.name+'" src="'+imgPath(a,1)+'"></div>'
+              + '<h3>'+a.name+'</h3><p>'+a.count+' foto</p>';
+  b.querySelector('img').addEventListener('error', e => { e.target.replaceWith(missing(a.name+'/1.jpg')); });
+  b.addEventListener('click', () => { location.hash = 'album-'+i; });
+  grid.appendChild(b);
+});
+function missing(p){ const d = document.createElement('div'); d.className='missing'; d.textContent = 'Immagine non trovata: '+p; return d; }
+
+/* ======================== GALLERIA ======================== */
+let cur = 0, curN = 1;
+function openAlbum(i){
+  cur = i; const a = ALBUMS[i];
+  document.getElementById('gTitle').textContent = a.name;
+  document.getElementById('gCount').textContent = a.count + (a.count===1?' foto':' foto') + ' – tocca un’immagine per ingrandirla.';
+  const g = document.getElementById('gGrid'); g.innerHTML = '';
+  for(let n=1;n<=a.count;n++){
+    const s = document.createElement('button'); s.className = 'shot'; s.setAttribute('aria-label', a.name+', foto '+n);
+    const im = document.createElement('img'); im.loading = 'lazy'; im.alt = a.name+' – foto '+n; im.src = imgPath(a,n);
+    im.addEventListener('error', () => im.replaceWith(missing(a.name+'/'+n+'.jpg')));
+    const num = document.createElement('span'); num.className = 'num'; num.textContent = n;
+    s.append(im,num); s.addEventListener('click', () => openLb(n));
+    g.appendChild(s);
+  }
+  show('gallery');
+}
+
+/* ======================== LIGHTBOX ======================== */
+const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbNum = document.getElementById('lbNum');
+function openLb(n){ curN = n; render(); lb.classList.add('open'); }
+function render(){
+  const a = ALBUMS[cur]; lbImg.src = imgPath(a,curN); lbImg.alt = a.name+' – foto '+curN; lbNum.textContent = curN;
+}
+function step(d){ const a = ALBUMS[cur]; curN = ((curN-1+d+a.count)%a.count)+1; render(); }
+document.getElementById('lbPrev').onclick = () => step(-1);
+document.getElementById('lbNext').onclick = () => step(1);
+document.getElementById('lbClose').onclick = () => lb.classList.remove('open');
+lb.addEventListener('click', e => { if(e.target===lb) lb.classList.remove('open'); });
+addEventListener('keydown', e => {
+  if(!lb.classList.contains('open')) return;
+  if(e.key==='Escape') lb.classList.remove('open');
+  if(e.key==='ArrowLeft') step(-1);
+  if(e.key==='ArrowRight') step(1);
+});
+let tx = null;
+lb.addEventListener('touchstart', e => tx = e.touches[0].clientX, {passive:true});
+lb.addEventListener('touchend', e => { if(tx===null) return; const d = e.changedTouches[0].clientX - tx; if(Math.abs(d)>50) step(d<0?1:-1); tx=null; });
+
+route();
+</script>
+</body>
+</html>
